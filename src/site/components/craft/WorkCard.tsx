@@ -16,6 +16,7 @@ interface Props {
   media?: ProjectMedia;
   ratio?: string;
   index?: number;
+  priority?: boolean;
 }
 
 export default function WorkCard({
@@ -28,6 +29,7 @@ export default function WorkCard({
   media,
   ratio = '16/10',
   index = 0,
+  priority = false,
 }: Props) {
   const reduced = usePrefersReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ export default function WorkCard({
       });
       return () => mm.revert();
     },
-    { scope: wrapRef, dependencies: [reduced] },
+    { scope: wrapRef, dependencies: [reduced], revertOnUpdate: true },
   );
   const resolvedImage = media?.type === 'image' ? media.src : media?.poster || image || '';
   const resolvedVideo = media?.type === 'video' ? media.src : video;
@@ -85,8 +87,8 @@ export default function WorkCard({
 
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y: 40 }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      initial={reduced || priority ? false : { opacity: 0, y: 40 }}
+      whileInView={reduced || priority ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.7, ease: EASE_ARR, delay: index * 0.06 }}
     >
@@ -94,7 +96,7 @@ export default function WorkCard({
         to={to}
         data-cursor="view"
         data-cursor-label="Explore"
-        className="group block rounded-3xl outline-none transition-transform duration-200 ease-brand active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-4"
+        className="group block rounded-3xl outline-none transition-transform duration-200 ease-brand motion-safe:active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-4"
       >
         <div
           ref={wrapRef}
@@ -108,7 +110,8 @@ export default function WorkCard({
                 <img
                   src={resolvedImage}
                   alt={mediaAlt}
-                  loading="lazy"
+                  loading={priority ? 'eager' : 'lazy'}
+                  fetchPriority={priority ? 'high' : undefined}
                   draggable={false}
                   className={`h-full w-full select-none object-cover transition-transform duration-[900ms] ease-brand will-change-transform ${
                     reduced ? '' : 'group-hover:scale-[1.04]'
@@ -150,7 +153,7 @@ export default function WorkCard({
             aria-hidden="true"
             className="mt-1 shrink-0 text-[22px] text-site-text-muted transition-all duration-300 ease-brand group-hover:translate-x-1 group-hover:text-site-accent motion-reduce:group-hover:translate-x-0"
           >
-            -&gt;
+            →
           </span>
         </div>
       </Link>

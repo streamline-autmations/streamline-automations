@@ -31,7 +31,10 @@ export default function WalkthroughVideo({ src, poster, label, className = '' }:
       { threshold: 0.35 },
     );
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      v.pause();
+    };
   }, [reduced]);
 
   return (
