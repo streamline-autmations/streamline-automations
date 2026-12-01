@@ -29,6 +29,7 @@ const esbuildGlslPlugin: any = {
 };
 
 export default defineConfig({
+  define: { DRAFT_SHOWCASES: JSON.stringify(process.env.DRAFT_SHOWCASES === 'true') },
   plugins: [
     react(),
     glslPlugin(),

@@ -27,6 +27,10 @@ const RestaurantDirect = lazy(() => import('./pages/RestaurantDirect'));
 const RestaurantDirectWatch = lazy(() => import('./pages/RestaurantDirectWatch'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+// Keep draft code and its imported images out of every production build.
+const DraftShowcase = import.meta.env.DEV && DRAFT_SHOWCASES
+  ? lazy(() => import('./pages/work/drafts/DraftShowcase'))
+  : null;
 // Isolated 3D scroll lab (lives outside src/site) — no header/footer/orb
 const Lab = lazy(() => import('../pages/lab/LabPage'));
 
@@ -57,6 +61,13 @@ function AnimatedRoutes() {
         <Route path="/work/cw-electronics" element={t(<CWElectronics />)} />
         <Route path="/work/ameli" element={t(<Ameli />)} />
         <Route path="/work/jj-glass" element={t(<JJGlass />)} />
+
+        {DraftShowcase && (
+          <>
+            <Route path="/work/african-nomad-catalogue" element={t(<DraftShowcase project="catalogue" />)} />
+            <Route path="/work/african-nomad-gift-issuing" element={t(<DraftShowcase project="giftIssuing" />)} />
+          </>
+        )}
 
         {/* Keep legacy portfolio slugs alive */}
         <Route path="/portfolio/blom-cosmetics" element={<Navigate to="/work/blom" replace />} />
