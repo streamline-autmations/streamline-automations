@@ -22,7 +22,7 @@ import { MAINTENANCE_PLANS, PRIMARY_CTA, PROJECT_FLOORS, RENT_TO_OWN } from '../
 export default function Hosting() {
   return (
     <>
-      <section className="flex min-h-[100svh] items-center bg-white px-6 pt-32 pb-24 md:px-10">
+      <section className="bg-white px-6 pb-24 pt-28 md:px-10 md:pb-36 md:pt-40">
         <div className="mx-auto w-full max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -58,12 +58,17 @@ export default function Hosting() {
             <FillButton to={PRIMARY_CTA.href} variant="ink">
               {PRIMARY_CTA.label}
             </FillButton>
-            <Link
-              to="#rent-to-own"
-              className="inline-flex min-h-[44px] items-center text-[16px] font-medium text-site-ink underline-offset-4 outline-none hover:underline focus-visible:text-site-accent focus-visible:underline"
-            >
-              See how rent-to-own works ↓
-            </Link>
+            <nav aria-label="Pricing sections" className="flex flex-wrap items-center gap-x-5">
+              {[
+                ['#rent-to-own', 'Rent to own'],
+                ['#buy-outright', 'Buy outright'],
+                ['#maintenance', 'Maintenance'],
+              ].map(([to, label]) => (
+                <Link key={to} to={to} className="inline-flex min-h-11 items-center text-[16px] font-medium text-site-ink underline decoration-site-line-mid underline-offset-4 hover:text-site-accent focus-visible:outline-site-accent">
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </motion.div>
         </div>
       </section>
@@ -76,6 +81,15 @@ export default function Hosting() {
             className="max-w-[14ch] text-[clamp(38px,5.5vw,72px)] font-semibold leading-[0.98] tracking-[-0.03em] text-site-ink"
           />
 
+          <dl className="divide-y divide-site-ink/10 border-y border-site-ink/10">
+            {RENT_TO_OWN.terms.map(({ when, description }) => (
+              <div key={when} className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr] sm:gap-5 md:py-6">
+                <dt className="text-[18px] font-semibold leading-[1.4] text-site-ink">{when}</dt>
+                <dd className="text-[16px] leading-[1.55] text-site-text-body">{description}</dd>
+              </div>
+            ))}
+          </dl>
+
           <div className="rounded-[2rem] border border-site-line bg-white px-7 py-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:px-10 lg:py-12">
             <p className="text-[clamp(28px,3vw,42px)] font-semibold leading-[1.06] tracking-[-0.035em] text-site-ink">
               {RENT_TO_OWN.floor}
@@ -87,20 +101,11 @@ export default function Hosting() {
               {PRIMARY_CTA.label}
             </FillButton>
           </div>
-
-          <dl className="divide-y divide-site-ink/10 border-y border-site-ink/10">
-            {RENT_TO_OWN.terms.map(({ when, description }) => (
-              <div key={when} className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr] sm:gap-5 md:py-6">
-                <dt className="text-[18px] font-semibold leading-[1.4] text-site-ink">{when}</dt>
-                <dd className="text-[16px] leading-[1.55] text-site-text-body">{description}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </Panel>
 
       {/* ── Custom builds — floor prices as editorial rows, not a grid ── */}
-      <Panel bg="white" className="px-6 py-28 md:px-10 md:py-36">
+      <Panel bg="white" id="buy-outright" className="scroll-mt-20 px-6 py-28 md:px-10 md:py-36">
         <div className="mx-auto w-full max-w-6xl">
           <SplitReveal
             as="h2"
@@ -160,7 +165,7 @@ export default function Hosting() {
       </Panel>
 
       {/* ── Maintenance retainer ── */}
-      <Panel bg="offwhite" className="px-6 py-28 md:px-10 md:py-32">
+      <Panel bg="offwhite" id="maintenance" className="scroll-mt-20 px-6 py-28 md:px-10 md:py-32">
         <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-start">
           <div>
             <SplitReveal

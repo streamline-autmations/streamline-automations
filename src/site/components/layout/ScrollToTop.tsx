@@ -58,9 +58,14 @@ export default function ScrollToTop() {
     const go = () => {
       const el = targetId ? document.getElementById(targetId) : null;
       if (el) {
-        if (lenis) lenis.scrollTo(el, { offset: -80, immediate: true });
-        // Lenis can initialise during the first render and stop a native smooth scroll.
-        else el.scrollIntoView({ behavior: 'instant' });
+        if (lenis) {
+          // Lenis already includes the target’s CSS scroll margin in its destination.
+          const margin = parseFloat(getComputedStyle(el).scrollMarginTop);
+          lenis.scrollTo(el, { offset: margin ? 0 : -80, immediate: true });
+        } else {
+          // Lenis can initialise during the first render and stop a native smooth scroll.
+          el.scrollIntoView({ behavior: 'instant' });
+        }
         return true;
       }
       return false;
