@@ -127,9 +127,15 @@ export const RENT_TO_OWN = {
   note: 'I build the site free upfront — you pay one flat monthly fee for the build, hosting, SSL and updates. After 18 months the site is yours outright, full files, no strings.',
   floor: 'From R699/month',
   terms: [
-    'R0 upfront — I build it first',
-    'One flat monthly fee, hosting and updates included',
-    'At 18 months it’s yours outright — full files, no strings',
+    { when: 'At the start', description: 'I build your site with R0 upfront.' },
+    {
+      when: 'Each month',
+      description: 'You pay one flat fee for the build, hosting, SSL and updates.',
+    },
+    {
+      when: 'After 18 months',
+      description: 'You own the site outright and get the full files. Ongoing maintenance is optional.',
+    },
   ],
 } as const;
 

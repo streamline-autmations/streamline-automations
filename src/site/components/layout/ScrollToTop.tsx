@@ -59,7 +59,8 @@ export default function ScrollToTop() {
       const el = targetId ? document.getElementById(targetId) : null;
       if (el) {
         if (lenis) lenis.scrollTo(el, { offset: -80, immediate: true });
-        else el.scrollIntoView();
+        // Lenis can initialise during the first render and stop a native smooth scroll.
+        else el.scrollIntoView({ behavior: 'instant' });
         return true;
       }
       return false;

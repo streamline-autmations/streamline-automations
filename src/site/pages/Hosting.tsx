@@ -1,28 +1,12 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import Panel from '../components/craft/Panel';
 import Tag from '../components/craft/Tag';
 import SplitReveal from '../components/craft/SplitReveal';
 import FillButton from '../components/craft/FillButton';
 import PreFooterCTA from '../components/craft/PreFooterCTA';
-import { EASE_ARR, fadeUp, stagger, viewport } from '../lib/motion';
+import { EASE_ARR, fadeUp, viewport } from '../lib/motion';
 import { MAINTENANCE_PLANS, PRIMARY_CTA, PROJECT_FLOORS, RENT_TO_OWN } from '../data/site';
-
-function Check() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      className="mt-[3px] h-[18px] w-[18px] shrink-0 text-site-accent"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 10.5l4 4 8-9" />
-    </svg>
-  );
-}
 
 /**
  * /hosting — the pricing page. Structure (in order of business priority):
@@ -62,87 +46,56 @@ export default function Hosting() {
             transition={{ duration: 0.6, ease: EASE_ARR, delay: 0.5 }}
             className="mt-8 max-w-xl text-[17px] leading-[1.65] text-site-text-body"
           >
-            Every build is scoped and quoted individually — no fixed menus. These are honest
-            starting points so you know where you stand before we talk.
+            I quote each build individually. These starting prices give you a sense of what to budget.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_ARR, delay: 0.6 }}
-            className="mt-10"
+            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
           >
             <FillButton to={PRIMARY_CTA.href} variant="ink">
               {PRIMARY_CTA.label}
             </FillButton>
+            <Link
+              to="#rent-to-own"
+              className="inline-flex min-h-[44px] items-center text-[16px] font-medium text-site-ink underline-offset-4 outline-none hover:underline focus-visible:text-site-accent focus-visible:underline"
+            >
+              See how rent-to-own works ↓
+            </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* ── Rent-to-own — the differentiator leads ── */}
-      <Panel bg="accent" className="px-6 py-28 md:px-10 md:py-36">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16">
-          <div>
-            <SplitReveal
-              as="h2"
-              segments={[
-                { text: 'No upfront cost.' },
-                { text: 'Pay monthly.' },
-                { text: "It's yours", serif: true },
-                { text: 'in 18 months.' },
-              ]}
-              className="max-w-[14ch] text-[clamp(38px,5.5vw,72px)] font-semibold leading-[0.98] tracking-[-0.03em] text-site-ink"
-            />
-            <motion.ul
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
-              className="mt-9 flex flex-col gap-3.5"
-            >
-              {RENT_TO_OWN.terms.map((term) => (
-                <motion.li
-                  key={term}
-                  variants={fadeUp}
-                  className="flex gap-3 text-[16px] leading-[1.5] text-site-text-body"
-                >
-                  <Check />
-                  <span>{term}</span>
-                </motion.li>
-              ))}
-            </motion.ul>
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
-              className="mt-10"
-            >
-              <FillButton to={PRIMARY_CTA.href} variant="ink">
-                {PRIMARY_CTA.label}
-              </FillButton>
-            </motion.div>
+      <Panel bg="accent" id="rent-to-own" className="scroll-mt-20 px-6 py-28 md:px-10 md:py-36">
+        <div className="mx-auto grid w-full max-w-6xl gap-y-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-x-16">
+          <SplitReveal
+            as="h2"
+            segments={[{ text: 'Rent to own' }, { text: 'your website.', serif: true }]}
+            className="max-w-[14ch] text-[clamp(38px,5.5vw,72px)] font-semibold leading-[0.98] tracking-[-0.03em] text-site-ink"
+          />
+
+          <div className="rounded-[2rem] border border-site-line bg-white px-7 py-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:px-10 lg:py-12">
+            <p className="text-[clamp(28px,3vw,42px)] font-semibold leading-[1.06] tracking-[-0.035em] text-site-ink">
+              {RENT_TO_OWN.floor}
+            </p>
+            <p className="mt-4 max-w-[32ch] text-[16px] leading-[1.55] text-site-text-body">
+              I’ll confirm the scope and monthly price on a free call.
+            </p>
+            <FillButton to={PRIMARY_CTA.href} variant="ink" className="mt-7">
+              {PRIMARY_CTA.label}
+            </FillButton>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.7, ease: EASE_ARR }}
-            className="rounded-[2rem] bg-white px-9 py-11 shadow-[0_30px_80px_-30px_rgba(123,63,228,0.35)] md:px-11 md:py-14"
-          >
-            <p className="text-[15px] font-medium text-site-text-body">Starting from</p>
-            <p className="mt-2 text-[clamp(48px,7vw,80px)] font-semibold leading-none tracking-[-0.03em] text-site-ink">
-              {RENT_TO_OWN.floor.replace('From ', '').replace('/month', '')}
-              <span className="text-[clamp(20px,2.4vw,28px)] font-medium text-site-text-body">/mo</span>
-            </p>
-            <p className="mt-5 border-t border-site-ink/10 pt-6 text-[19px] font-semibold leading-[1.4] text-site-ink">
-              Own it outright at 18 months.
-            </p>
-            <p className="mt-2 text-[14px] text-site-text-secondary">
-              Tier and scope confirmed on a call.
-            </p>
-          </motion.div>
+          <dl className="divide-y divide-site-ink/10 border-y border-site-ink/10">
+            {RENT_TO_OWN.terms.map(({ when, description }) => (
+              <div key={when} className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr] sm:gap-5 md:py-6">
+                <dt className="text-[18px] font-semibold leading-[1.4] text-site-ink">{when}</dt>
+                <dd className="text-[16px] leading-[1.55] text-site-text-body">{description}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Panel>
 
