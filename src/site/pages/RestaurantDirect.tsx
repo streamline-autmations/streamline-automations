@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Panel from '../components/craft/Panel';
@@ -64,6 +65,7 @@ function StatusLine({ label, steps }: { label: string; steps: readonly string[] 
  * No prices (quoted per restaurant). Real product screens only.
  */
 export default function RestaurantDirect() {
+  const [playWalkthrough, setPlayWalkthrough] = useState(false);
   const lenis = useLenis();
   const reduced = usePrefersReducedMotion();
 
@@ -73,7 +75,7 @@ export default function RestaurantDirect() {
     const el = document.getElementById(id);
     if (!el) return;
     event.preventDefault();
-    if (lenis) lenis.scrollTo(el, { offset: -80 });
+    if (lenis) lenis.scrollTo(el);
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     window.history.replaceState(null, '', `#${id}`);
   };
@@ -221,7 +223,7 @@ export default function RestaurantDirect() {
         <div className="mx-auto w-full max-w-6xl">
           <SplitReveal
             as="h2"
-            segments={[{ text: 'See it in' }, { text: '60 seconds.', serif: true }]}
+            segments={[{ text: 'Watch an order' }, { text: 'reach the kitchen.', serif: true }]}
             className="text-[clamp(32px,5vw,64px)] font-semibold leading-[1.04] tracking-[-0.02em] text-site-ink"
           />
           <p className="mt-6 max-w-xl text-[17px] leading-[1.65] text-site-text-body">
@@ -236,14 +238,26 @@ export default function RestaurantDirect() {
             viewport={viewport}
             className={`relative mt-12 aspect-video overflow-hidden rounded-2xl border border-site-line bg-site-surface md:rounded-3xl ${FRAME_SHADOW}`}
           >
-            <iframe
-              src={`${RD_WALKTHROUGH.embed}?autoplay=${!reduced}&loop=true&muted=true&preload=true&responsive=true`}
-              title="Restaurant Direct walkthrough"
-              loading="lazy"
-              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full border-0"
-            />
+            {playWalkthrough ? (
+              <iframe
+                src={RD_WALKTHROUGH.embed + '?autoplay=true&loop=false&preload=true&responsive=true'}
+                title="Restaurant Direct walkthrough"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPlayWalkthrough(true)}
+                className="group relative block h-full w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-site-accent"
+              >
+                <img src={RD_ASSETS.walkthrough} alt="" width={1150} height={647} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="absolute bottom-3 left-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-site-ink px-5 text-[15px] font-semibold text-white group-hover:bg-site-accent-hover group-focus-visible:ring-2 group-focus-visible:ring-site-accent md:bottom-6 md:left-6">
+                  <span aria-hidden="true">▶</span> Play walkthrough · 1:05
+                </span>
+              </button>
+            )}
           </motion.div>
         </div>
       </Panel>

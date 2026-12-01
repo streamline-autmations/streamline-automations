@@ -29,6 +29,8 @@ export const RD_DEMO = {
 } as const;
 
 export const RD_ASSETS = {
+  customerMenu: `${A}/customer-menu.webp`,
+  walkthrough: `${A}/walkthrough.webp`,
   mobileHome: `${A}/mobile-home.webp`,
   mobileMenu: `${A}/mobile-menu.webp`,
   mobileOrder: `${A}/mobile-order.webp`,
@@ -42,7 +44,7 @@ export const RD_ASSETS = {
 } as const;
 
 /** The 60–75s walkthrough, hosted on Bunny Stream. Player options (autoplay,
- *  loop, mute) are appended per visitor on the page — reduced motion skips autoplay. */
+ *  loop, mute) are appended per visitor on the page when the visitor starts playback. */
 export const RD_WALKTHROUGH = {
   embed: 'https://iframe.mediadelivery.net/embed/601665/223c779c-6425-43a1-807e-08d5b6cc5a1d',
 } as const;

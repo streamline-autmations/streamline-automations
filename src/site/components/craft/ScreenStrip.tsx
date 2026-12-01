@@ -37,9 +37,8 @@ export default function ScreenStrip({ items }: Props) {
         const st = ScrollTrigger.create({
           trigger: wrap,
           start: 'top top',
-          // Deliberate scroll length per card — raw pixel overflow is too
-          // short and a single flick would blow through the whole strip.
-          end: '+=' + items.length * 55 + '%',
+          // Recalculate on resize. A row of narrow phone screens can already fit.
+          end: () => '+=' + Math.max(1, track.scrollWidth - wrap.clientWidth),
           pin: wrap,
           // No anticipatePin: this pin is desktop-only, where Lenis drives the
           // scroll on the main thread — anticipating makes it engage ~30px
@@ -52,11 +51,14 @@ export default function ScreenStrip({ items }: Props) {
             gsap.set(track, { x: -self.progress * maxX });
           },
         });
-        return () => st.kill();
+        return () => {
+          st.kill();
+          gsap.set(track, { clearProps: 'transform' });
+        };
       });
       return () => mm.revert();
     },
-    { scope: scopeRef, dependencies: [reduced, items.length] },
+    { scope: scopeRef, dependencies: [reduced, items.length], revertOnUpdate: true },
   );
 
   return (

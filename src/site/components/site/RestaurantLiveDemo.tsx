@@ -1,57 +1,58 @@
 import { useEffect, useRef, useState } from 'react';
 import Panel from '../craft/Panel';
 import SplitReveal from '../craft/SplitReveal';
-import { RD_DEMO } from '../../data/restaurant-direct';
+import { RD_ASSETS, RD_DEMO } from '../../data/restaurant-direct';
 
 type View = 'customer' | 'staff';
 
-const VIEWS: { id: View; label: string; hint: string; path: string }[] = [
+const VIEWS: { id: View; label: string; hint: string; path: string; poster: string; mobilePoster: string }[] = [
   {
     id: 'customer',
     label: 'Customer site',
     hint: 'Order a couple of burgers and pick a collection time.',
     path: RD_DEMO.customerPath,
+    poster: RD_ASSETS.customerMenu,
+    mobilePoster: RD_ASSETS.mobileOrder,
   },
   {
     id: 'staff',
     label: 'Staff console',
-    hint: 'The order you just placed is sitting in the kitchen queue.',
+    hint: 'Open the kitchen queue to see orders and update their status.',
     path: RD_DEMO.staffPath,
+    poster: RD_ASSETS.staffToday,
+    mobilePoster: RD_ASSETS.mobileStaffToday,
   },
 ];
 
-/**
- * RestaurantLiveDemo — the real Restaurant Direct build, embedded and usable.
- *
- * Both views stay mounted once opened (the staff console loads on first use)
- * because they share a browser origin and therefore share the demo's records:
- * an order placed in the customer frame shows up in the staff frame's queue
- * moments later. Remounting on every tab switch would throw that away, and
- * that hand-off IS the sales moment.
- *
- * The frames are inert until the visitor clicks "Click to use it": an active
- * iframe swallows wheel events, so someone merely scrolling past the section
- * would get stuck inside the demo. Escape (or the Done button) hands scrolling
- * back. The demo build carries its own navy "DEMO" strip and fictional data,
- * so nothing here needs to pretend to be real.
- */
+// Once opened, keep each view mounted so visitors can switch without losing their place.
 export default function RestaurantLiveDemo() {
   const [view, setView] = useState<View>('customer');
   const [live, setLive] = useState(false);
-  // Staff console is only fetched once the visitor asks for it.
-  const [loaded, setLoaded] = useState<Record<View, boolean>>({ customer: true, staff: false });
+  const [loaded, setLoaded] = useState<Record<View, boolean>>({ customer: false, staff: false });
   const frameWrapRef = useRef<HTMLDivElement>(null);
 
-  const open = (next: View) => {
-    setView(next);
-    setLoaded((l) => (l[next] ? l : { ...l, [next]: true }));
+  const launchRef = useRef<HTMLButtonElement>(null);
+  const doneRef = useRef<HTMLButtonElement>(null);
+
+  const start = () => {
+    setLoaded((previous) => ({ ...previous, [view]: true }));
+    setLive(true);
   };
+
+  const finish = () => {
+    setLive(false);
+    requestAnimationFrame(() => launchRef.current?.focus({ preventScroll: true }));
+  };
+
+  useEffect(() => {
+    if (live) doneRef.current?.focus({ preventScroll: true });
+  }, [live]);
 
   // Escape releases the demo so the page scrolls normally again.
   useEffect(() => {
     if (!live) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLive(false);
+      if (e.key === 'Escape') finish();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -86,29 +87,45 @@ export default function RestaurantLiveDemo() {
         </div>
 
         {/* View switch */}
-        <div className="mt-10 flex flex-wrap items-center gap-3" role="tablist" aria-label="Demo view">
-          {VIEWS.map((v) => {
-            const selected = v.id === view;
-            return (
-              <button
-                key={v.id}
-                type="button"
-                role="tab"
-                id={`rd-tab-${v.id}`}
-                aria-selected={selected}
-                aria-controls="rd-demo-panel"
-                data-cursor="link"
-                onClick={() => open(v.id)}
-                className={`inline-flex min-h-[48px] items-center rounded-full border px-6 text-[15px] font-semibold outline-none transition-colors duration-300 ease-brand focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 md:text-[16px] ${
-                  selected
-                    ? 'border-site-ink bg-site-ink text-white'
-                    : 'border-site-line-mid bg-white text-site-ink hover:border-site-ink'
-                }`}
-              >
-                {v.label}
-              </button>
-            );
-          })}
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div role="tablist" aria-label="Demo view" className="flex flex-wrap gap-3">
+            {VIEWS.map((v) => {
+              const selected = v.id === view;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  role="tab"
+                  id={`rd-tab-${v.id}`}
+                  aria-selected={selected}
+                  aria-controls="rd-demo-panel"
+                  data-cursor="link"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => { setLive(false); setView(v.id); }}
+                  onKeyDown={(event) => {
+                    const keys: Record<string, View> = {
+                      Home: 'customer', End: 'staff',
+                      ArrowLeft: view === 'customer' ? 'staff' : 'customer',
+                      ArrowRight: view === 'customer' ? 'staff' : 'customer',
+                    };
+                    const next = keys[event.key];
+                    if (!next) return;
+                    event.preventDefault();
+                    setView(next);
+                    setLive(false);
+                    document.getElementById('rd-tab-' + next)?.focus();
+                  }}
+                  className={`inline-flex min-h-[48px] items-center rounded-full border px-6 text-[15px] font-semibold outline-none transition-colors duration-300 ease-brand focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 md:text-[16px] ${
+                    selected
+                      ? 'border-site-ink bg-site-ink text-white'
+                      : 'border-site-line-mid bg-white text-site-ink hover:border-site-ink'
+                  }`}
+                >
+                  {v.label}
+                </button>
+              );
+            })}
+          </div>
           <a
             href={RD_DEMO.origin + current.path}
             target="_blank"
@@ -139,7 +156,8 @@ export default function RestaurantLiveDemo() {
             {live && (
               <button
                 type="button"
-                onClick={() => setLive(false)}
+                ref={doneRef}
+                onClick={finish}
                 data-cursor="link"
                 className="min-h-[44px] shrink-0 rounded-full border border-site-line-mid px-4 py-1.5 text-[13px] font-semibold text-site-ink outline-none transition-colors duration-200 hover:border-site-ink focus-visible:ring-2 focus-visible:ring-site-accent"
               >
@@ -155,11 +173,10 @@ export default function RestaurantLiveDemo() {
                   key={v.id}
                   src={RD_DEMO.origin + v.path}
                   title={`Restaurant Direct demo — ${v.label}`}
-                  loading="lazy"
-                  hidden={v.id !== view}
+                  hidden={!live || v.id !== view}
                   sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                   referrerPolicy="no-referrer"
-                  className={`h-full w-full border-0 ${live ? '' : 'pointer-events-none'}`}
+                  className="h-full w-full border-0"
                 />
               ) : null,
             )}
@@ -168,13 +185,18 @@ export default function RestaurantLiveDemo() {
             {!live && (
               <button
                 type="button"
-                onClick={() => setLive(true)}
+                ref={launchRef}
+                onClick={start}
                 data-cursor="link"
                 aria-label={`Use the ${current.label} demo`}
-                className="absolute inset-0 grid place-items-center bg-site-ink/[0.04] outline-none backdrop-blur-[1px] transition-colors duration-300 ease-brand hover:bg-site-ink/[0.08] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-site-accent"
+                className="group absolute inset-0 grid h-full w-full place-items-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-site-accent"
               >
-                <span className="rounded-full bg-site-ink px-7 py-4 text-[15px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(10,10,15,0.45)] md:text-[16px]">
-                  Click to use it
+                <picture>
+                  <source media="(max-width: 639px)" srcSet={current.mobilePoster} />
+                  <img src={current.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+                </picture>
+                <span className="absolute rounded-full bg-site-ink px-7 py-4 text-[15px] font-semibold text-white shadow-lg group-hover:bg-site-accent-hover group-focus-visible:ring-4 group-focus-visible:ring-site-accent md:text-[16px]">
+                  {view === 'customer' ? 'Try the customer site' : 'Try the staff console'}
                 </span>
               </button>
             )}
@@ -182,7 +204,7 @@ export default function RestaurantLiveDemo() {
         </div>
 
         <p className="mt-5 text-[14px] leading-[1.6] text-site-text-secondary">
-          Demo orders and bookings stay in this browser. Select Done to return to the page.
+          Demo orders stay in this browser. The standard setup is pay on collection. I quote online payments separately.
         </p>
       </div>
     </Panel>
