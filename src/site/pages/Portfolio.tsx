@@ -43,11 +43,6 @@ const MORE: MoreItem[] = [
     name: 'Tuscany SA',
     blurb: 'Email hosting, domain management, IT support, logo + email banner.',
   },
-  {
-    type: 'Design',
-    name: 'African Nomad',
-    blurb: 'Logo, sublimation artwork, banner design, social content.',
-  },
 ];
 
 /**
@@ -95,6 +90,17 @@ export default function Portfolio() {
               as="h2"
               segments={[{ text: 'The work I keep' }, { text: 'building on', serif: true }]}
               className="max-w-[18ch] text-[clamp(34px,5vw,64px)] font-semibold leading-[1.02] tracking-[-0.02em] text-site-ink"
+            />
+          </div>
+
+          <div className="mb-16 md:mb-24">
+            <WorkCard
+              to="/work/african-nomad-catalogue"
+              label="Catalogue + Branding Studio"
+              title="African Nomad"
+              blurb="A corporate catalogue that brings product selection, artwork and quote requests together."
+              image="/og/work-african-nomad-catalogue.jpg"
+              ratio="1200/630"
             />
           </div>
 

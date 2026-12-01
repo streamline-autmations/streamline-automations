@@ -31,6 +31,7 @@ const ROUTES = [
   { path: '/work/cw-electronics', files: [`${PAGES}/work/CWElectronics.tsx`, 'src/site/components/site/ServiceBlocks.tsx'] },
   { path: '/work/ameli', files: [`${PAGES}/work/Ameli.tsx`, 'src/site/components/site/ServiceBlocks.tsx'] },
   { path: '/work/jj-glass', files: [`${PAGES}/work/JJGlass.tsx`, 'src/site/components/site/ServiceBlocks.tsx'] },
+  { path: '/work/african-nomad-catalogue', files: [`${PAGES}/work/AfricanNomad.tsx`] },
   { path: '/restaurant-direct', files: [`${PAGES}/RestaurantDirect.tsx`, 'src/site/data/restaurant-direct.ts'] },
   { path: '/about', files: [`${PAGES}/About.tsx`] },
   { path: '/contact', files: [`${PAGES}/Contact.tsx`, 'src/site/data/faq.ts', 'src/site/components/site/FAQSection.tsx'] },

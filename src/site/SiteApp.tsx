@@ -23,6 +23,7 @@ const RecklessBear = lazy(() => import('./pages/work/RecklessBear'));
 const CWElectronics = lazy(() => import('./pages/work/CWElectronics'));
 const Ameli = lazy(() => import('./pages/work/Ameli'));
 const JJGlass = lazy(() => import('./pages/work/JJGlass'));
+const AfricanNomad = lazy(() => import('./pages/work/AfricanNomad'));
 const RestaurantDirect = lazy(() => import('./pages/RestaurantDirect'));
 const RestaurantDirectWatch = lazy(() => import('./pages/RestaurantDirectWatch'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -62,11 +63,9 @@ function AnimatedRoutes() {
         <Route path="/work/ameli" element={t(<Ameli />)} />
         <Route path="/work/jj-glass" element={t(<JJGlass />)} />
 
+        <Route path="/work/african-nomad-catalogue" element={t(<AfricanNomad />)} />
         {DraftShowcase && (
-          <>
-            <Route path="/work/african-nomad-catalogue" element={t(<DraftShowcase project="catalogue" />)} />
-            <Route path="/work/african-nomad-gift-issuing" element={t(<DraftShowcase project="giftIssuing" />)} />
-          </>
+          <Route path="/work/african-nomad-gift-issuing" element={t(<DraftShowcase />)} />
         )}
 
         {/* Keep legacy portfolio slugs alive */}

@@ -29,6 +29,7 @@ const CASE_STUDIES: Array<{ name: string; path: string }> = [
   { name: 'CW Electronics', path: '/work/cw-electronics' },
   { name: 'Ameli Designs', path: '/work/ameli' },
   { name: 'JJ Glassworks', path: '/work/jj-glass' },
+  { name: 'African Nomad', path: '/work/african-nomad-catalogue' },
 ];
 
 const crumb = (...items: Array<[string, string]>) =>
@@ -202,6 +203,13 @@ const ROUTES: Record<string, Meta> = {
     '/work/ameli',
     'A fast, mobile-first portfolio website for a graphic designer, with automated email lead capture wired through n8n. Built in four days.',
     '/assets/clients/ameli/hero.webp',
+  ),
+  '/work/african-nomad-catalogue': caseStudy(
+    'African Nomad',
+    'African Nomad: Corporate Catalogue and Branding Studio',
+    '/work/african-nomad-catalogue',
+    'A B2B website for African Nomad with a product catalogue, an interactive branding preview and a quote list for bulk requests.',
+    '/assets/clients/african-nomad/branding-studio.webp',
   ),
   '/work/jj-glass': caseStudy(
     'JJ Glassworks',

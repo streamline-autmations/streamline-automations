@@ -33,6 +33,7 @@ const ROUTES = [
   '/work/cw-electronics',
   '/work/ameli',
   '/work/jj-glass',
+  '/work/african-nomad-catalogue',
   '/restaurant-direct',
   '/restaurant-direct/watch',
   '/about',
