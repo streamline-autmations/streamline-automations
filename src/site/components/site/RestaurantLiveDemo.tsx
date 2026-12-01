@@ -70,19 +70,18 @@ export default function RestaurantLiveDemo() {
   const current = VIEWS.find((v) => v.id === view)!;
 
   return (
-    <Panel bg="white" className="px-6 py-24 md:px-10 md:py-32">
+    <Panel bg="white" id="demo" className="scroll-mt-20 px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto w-full max-w-6xl">
         <div className="max-w-3xl">
           <SplitReveal
             as="h2"
-            segments={[{ text: 'Stop reading.' }, { text: 'Go and use it.', serif: true }]}
+            segments={[{ text: 'Try an order' }, { text: 'at Jimmy’s.', serif: true }]}
             className="text-[clamp(34px,5vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em] text-site-ink"
           />
           <p className="mt-7 max-w-[54ch] text-[17px] leading-[1.65] text-site-text-body md:text-[18px]">
-            This is the real system, running live below. Place an order on the customer site,
-            then switch to the staff console and watch it land in the kitchen queue. It&rsquo;s
-            Jimmy&rsquo;s Burger Bar with invented guests and orders — nothing you do reaches
-            anyone, and you can&rsquo;t break it.
+            Place a demo order on the customer site, then switch to the staff console to see it
+            appear in the kitchen queue. The demo uses Jimmy&rsquo;s menu and design, with
+            fictional orders and guests.
           </p>
         </div>
 
@@ -142,7 +141,7 @@ export default function RestaurantLiveDemo() {
                 type="button"
                 onClick={() => setLive(false)}
                 data-cursor="link"
-                className="shrink-0 rounded-full border border-site-line-mid px-4 py-1.5 text-[13px] font-semibold text-site-ink outline-none transition-colors duration-200 hover:border-site-ink focus-visible:ring-2 focus-visible:ring-site-accent"
+                className="min-h-[44px] shrink-0 rounded-full border border-site-line-mid px-4 py-1.5 text-[13px] font-semibold text-site-ink outline-none transition-colors duration-200 hover:border-site-ink focus-visible:ring-2 focus-visible:ring-site-accent"
               >
                 Done
               </button>
@@ -182,9 +181,8 @@ export default function RestaurantLiveDemo() {
           </div>
         </div>
 
-        <p className="mt-5 text-[14px] leading-[1.6] text-site-text-muted">
-          Live demo build — fictional guests, orders and bookings. Press Escape to carry on
-          scrolling. Jimmy&rsquo;s Burger Bar shown with demo data; branding by Ameli Designs.
+        <p className="mt-5 text-[14px] leading-[1.6] text-site-text-secondary">
+          Demo orders and bookings stay in this browser. Select Done to return to the page.
         </p>
       </div>
     </Panel>

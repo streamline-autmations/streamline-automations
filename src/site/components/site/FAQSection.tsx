@@ -32,7 +32,7 @@ export default function FAQSection({
                 {item.question}
                 <span
                   aria-hidden="true"
-                  className="ml-2 flex-shrink-0 text-[22px] font-normal leading-none text-site-accent transition-transform duration-300 group-open:rotate-45"
+                  className="ml-2 flex-shrink-0 text-[22px] font-normal leading-none text-site-accent transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
                 >
                   +
                 </span>

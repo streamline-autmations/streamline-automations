@@ -5,6 +5,7 @@ import Tag from '../components/craft/Tag';
 import SplitReveal from '../components/craft/SplitReveal';
 import FillButton from '../components/craft/FillButton';
 import ScreenStrip from '../components/craft/ScreenStrip';
+import FAQSection from '../components/site/FAQSection';
 import RestaurantJourney from '../components/site/RestaurantJourney';
 import RestaurantLiveDemo from '../components/site/RestaurantLiveDemo';
 import RestaurantReviewForm from '../components/site/RestaurantReviewForm';
@@ -37,7 +38,7 @@ function StatusLine({ label, steps }: { label: string; steps: readonly string[] 
       <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[17px] font-medium">
         {steps.map((s, i) => (
           <li key={s} className="flex items-center gap-3">
-            <span className={i === steps.length - 1 ? 'text-site-accent' : 'text-white'}>{s}</span>
+            <span className={i === steps.length - 1 ? 'text-site-accent-soft' : 'text-white'}>{s}</span>
             {i < steps.length - 1 && (
               <span aria-hidden="true" className="text-white/30">
                 →
@@ -95,8 +96,8 @@ export default function RestaurantDirect() {
             as="h1"
             trigger="mount"
             segments={[
-              { text: 'Your website, bookings and collection orders —' },
-              { text: 'directly through you.', serif: true },
+              { text: 'Take bookings and collection orders' },
+              { text: 'on your own website.', serif: true },
             ]}
             className="max-w-5xl text-[clamp(40px,7vw,92px)] font-semibold leading-[0.99] tracking-[-0.02em] text-site-ink"
           />
@@ -107,9 +108,8 @@ export default function RestaurantDirect() {
             transition={{ duration: 0.6, ease: EASE_ARR, delay: 0.45 }}
             className="mt-8 max-w-2xl text-[17px] leading-[1.65] text-site-text-body md:text-[18px]"
           >
-            One clean place for customers to see your menu, book a table and order for collection
-            — and one simple dashboard for your team to manage it. I build it, host it and look
-            after it.
+            Customers can browse your menu, request a table or order for collection. Your team sees
+            bookings and orders in one dashboard. I build, host and look after the setup.
           </motion.p>
 
           <motion.div
@@ -122,12 +122,12 @@ export default function RestaurantDirect() {
               Get a free restaurant review
             </FillButton>
             <a
-              href="#how-it-works"
-              onClick={jump('how-it-works')}
+              href="#demo"
+              onClick={jump('demo')}
               data-cursor="link"
               className="inline-flex min-h-[44px] items-center text-[16px] font-medium text-site-ink underline-offset-4 outline-none hover:underline focus-visible:text-site-accent focus-visible:underline"
             >
-              See how it works ↓
+              Try the demo ↓
             </a>
           </motion.div>
 
@@ -292,6 +292,7 @@ export default function RestaurantDirect() {
           <SplitReveal
             as="h2"
             segments={[{ text: 'One simple place to' }, { text: 'run the requests.', serif: true }]}
+            serifClassName="text-site-accent-soft"
             className="max-w-[18ch] text-[clamp(32px,5vw,64px)] font-semibold leading-[1.04] tracking-[-0.02em] text-white"
           />
 
@@ -359,9 +360,9 @@ export default function RestaurantDirect() {
             viewport={viewport}
             className="mt-8 max-w-2xl text-[17px] leading-[1.65] text-site-text-body"
           >
-            Jimmy’s on Loch Street was the first restaurant I built Restaurant Direct for. It’s live
-            as a pilot, and the owners’ feedback has already shaped how ordering, bookings and the
-            staff dashboard work.
+            I built the Restaurant Direct pilot for Jimmy’s Burger Bar on Loch Street. In the demo,
+            you can try a collection order and see how it reaches the same dashboard your staff
+            would use to manage bookings.
           </motion.p>
 
           <div className="mt-14 grid items-start gap-6 md:grid-cols-2 md:gap-8">
@@ -388,19 +389,7 @@ export default function RestaurantDirect() {
             ))}
           </div>
 
-          <div className="mt-14 grid gap-10 border-t border-site-line pt-10 sm:grid-cols-3">
-            <div>
-              <p className="mb-2 text-[14px] font-medium text-site-ink">What’s running</p>
-              <p className="text-[15px] leading-[1.6] text-site-text-body">
-                Mobile site, menu, table bookings, collection orders and the staff dashboard.
-              </p>
-            </div>
-            <div>
-              <p className="mb-2 text-[14px] font-medium text-site-ink">Where it’s at</p>
-              <p className="text-[15px] leading-[1.6] text-site-text-body">
-                Live as a pilot, with the first round of owner feedback built in.
-              </p>
-            </div>
+          <div className="mt-10 border-t border-site-line pt-8">
             <div>
               <p className="mb-2 text-[14px] font-medium text-site-ink">The brand</p>
               <p className="text-[15px] leading-[1.6] text-site-text-body">
@@ -485,7 +474,7 @@ export default function RestaurantDirect() {
           </div>
           <div className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
             <FillButton href="#review" onClick={jump('review')} variant="ink">
-              Get a recommendation
+              Get a free restaurant review
             </FillButton>
             <p className="max-w-md text-[14px] leading-[1.6] text-site-text-secondary">
               Pricing depends on the setup I recommend. You get a setup fee and monthly figure in
@@ -528,32 +517,7 @@ export default function RestaurantDirect() {
         </div>
       </Panel>
 
-      {/* 11 — FAQ */}
-      <Panel bg="offwhite" className="px-6 py-24 md:px-10 md:py-32">
-        <div className="mx-auto w-full max-w-3xl">
-          <SplitReveal
-            as="h2"
-            segments={[{ text: 'Questions,' }, { text: 'answered.', serif: true }]}
-            className="text-[clamp(30px,4vw,46px)] font-semibold leading-[1.05] tracking-[-0.02em] text-site-ink"
-          />
-          <div className="mt-10 divide-y divide-site-line border-t border-site-line">
-            {RD_FAQ.map((item) => (
-              <details key={item.question} className="group py-5">
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold text-site-ink outline-none transition-colors duration-200 hover:text-site-accent focus-visible:text-site-accent">
-                  {item.question}
-                  <span
-                    aria-hidden="true"
-                    className="ml-2 flex-shrink-0 text-[22px] font-normal leading-none text-site-accent transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 max-w-2xl text-[15.5px] leading-[1.65] text-site-text-body">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </Panel>
+      <FAQSection items={RD_FAQ} />
 
       {/* 12 — FREE RESTAURANT REVIEW */}
       <Panel bg="accent" id="review" className="scroll-mt-20 px-6 pt-24 pb-32 md:px-10 md:pt-32 md:pb-40">
@@ -565,8 +529,9 @@ export default function RestaurantDirect() {
               className="max-w-[14ch] text-[clamp(34px,5vw,64px)] font-semibold leading-[1.02] tracking-[-0.02em] text-site-ink"
             />
             <p className="mt-7 max-w-md text-[17px] leading-[1.65] text-site-text-body">
-              Send me your restaurant name and your website or Instagram. I’ll have a look and tell
-              you the simplest setup that makes sense. Free, no obligation.
+              Tell me your restaurant name and share your website or Instagram if you have one. I’ll
+              look at how customers find your menu, book and order, then recommend a setup. The
+              review is free.
             </p>
           </div>
           <RestaurantReviewForm />

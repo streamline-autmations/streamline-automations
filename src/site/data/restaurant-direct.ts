@@ -3,7 +3,7 @@
  *
  * Scope mirrors the V1 offer template (Streamline_Automations_Restaurant_Direct_
  * Offer_Template.pdf). Don't add a claim here the proposal doesn't cover: no
- * payments, delivery, POS, self-service menu editing or invented results.
+ * standard online checkout, delivery, POS, self-service menu editing or invented results.
  * No prices on this page — they're quoted per restaurant (pricing lives on /hosting).
  *
  * Screens come from the Restaurant Direct demo build (Jimmy's real design and
@@ -209,7 +209,7 @@ export const RD_FAQ = [
   {
     question: 'Can customers pay online?',
     answer:
-      'Not in the first version. Orders are requests you confirm, and customers pay when they collect. Online payments can be added later.',
+      'The standard setup takes collection requests. You confirm the order and customers pay when they collect. If you want customers to pay online, I can scope that separately.',
   },
   {
     question: 'Do you do delivery?',
@@ -253,6 +253,6 @@ export const RD_FAQ = [
   {
     question: 'Can more be added later?',
     answer:
-      'Yes. Online payments, delivery, menu management, loyalty and multi-branch can all be added once the first version is live.',
+      'Yes. I can scope add-ons such as online payments, delivery, menu management, loyalty or support for multiple branches.',
   },
 ] as const;
