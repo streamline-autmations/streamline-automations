@@ -93,12 +93,15 @@ export default function ScrollToTop() {
       return release;
     };
 
+    // The prerendered page is readable before this runs, so a visitor may have scrolled already.
+    const alreadyReading = firstRun.current && window.scrollY > 0;
+
     const run = () => {
       if (targetId) {
         if (!go()) retry = setTimeout(go, 300);
         return;
       }
-      stopHold = holdAtTop();
+      if (!alreadyReading) stopHold = holdAtTop();
     };
 
     // Same-page hash change, first load, or no curtain: act immediately.

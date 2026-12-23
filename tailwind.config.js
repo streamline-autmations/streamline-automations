@@ -84,7 +84,7 @@ export default {
         'roboto': ['Roboto', 'sans-serif'],
         // v2 type system — Inter Tight everywhere (free stand-in for the
         // Nimbus Sans Novus reference: tight Helvetica-family grotesque)
-        sans: ['Inter Tight', 'sans-serif'],
+        sans: ['Inter Tight', 'Inter Tight Arial', 'Inter Tight Roboto', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
         syne: ['Syne', 'sans-serif'],
         'bebas': ['Bebas Neue', 'sans-serif'],

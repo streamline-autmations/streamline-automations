@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import LenisProvider from './providers/LenisProvider';
@@ -10,25 +10,59 @@ import SiteSEO from './components/SiteSEO';
 import CookieConsent from '../components/layout/CookieConsent';
 import './styles/site.css';
 
+/** lazy(), except that a page preloaded for the first load renders at once instead of suspending. */
+function page(load: () => Promise<{ default: ComponentType }>) {
+  let ready: { default: ComponentType } | undefined;
+  const now = { then: (done: (m: typeof ready) => void) => done(ready) } as Promise<{ default: ComponentType }>;
+  return Object.assign(lazy(() => (ready ? now : load())), {
+    preload: () => load().then((m) => { ready = m; }),
+  });
+}
+
 // Code-split every route (brief §10).
-const Home = lazy(() => import('./pages/Home'));
-const Websites = lazy(() => import('./pages/Websites'));
-const Systems = lazy(() => import('./pages/Systems'));
-const Hosting = lazy(() => import('./pages/Hosting'));
-const Portfolio = lazy(() => import('./pages/Portfolio'));
-const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Blom = lazy(() => import('./pages/work/Blom'));
-const RecklessBear = lazy(() => import('./pages/work/RecklessBear'));
-const CWElectronics = lazy(() => import('./pages/work/CWElectronics'));
-const Ameli = lazy(() => import('./pages/work/Ameli'));
-const JJGlass = lazy(() => import('./pages/work/JJGlass'));
-const RestaurantDirect = lazy(() => import('./pages/RestaurantDirect'));
-const RestaurantDirectWatch = lazy(() => import('./pages/RestaurantDirectWatch'));
-const Privacy = lazy(() => import('./pages/Privacy'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const Home = page(() => import('./pages/Home'));
+const Websites = page(() => import('./pages/Websites'));
+const Systems = page(() => import('./pages/Systems'));
+const Hosting = page(() => import('./pages/Hosting'));
+const Portfolio = page(() => import('./pages/Portfolio'));
+const About = page(() => import('./pages/About'));
+const Contact = page(() => import('./pages/Contact'));
+const Blom = page(() => import('./pages/work/Blom'));
+const RecklessBear = page(() => import('./pages/work/RecklessBear'));
+const CWElectronics = page(() => import('./pages/work/CWElectronics'));
+const Ameli = page(() => import('./pages/work/Ameli'));
+const JJGlass = page(() => import('./pages/work/JJGlass'));
+const RestaurantDirect = page(() => import('./pages/RestaurantDirect'));
+const RestaurantDirectWatch = page(() => import('./pages/RestaurantDirectWatch'));
+const Privacy = page(() => import('./pages/Privacy'));
+const NotFound = page(() => import('./pages/NotFound'));
 // Isolated 3D scroll lab (lives outside src/site) — no header/footer/orb
-const Lab = lazy(() => import('../pages/lab/LabPage'));
+const Lab = page(() => import('../pages/lab/LabPage'));
+
+// The prerendered pages. Anything else shows the normal loading fallback on a first visit.
+const FIRST_LOAD: Record<string, { preload: () => Promise<void> }> = {
+  '/': Home,
+  '/websites': Websites,
+  '/systems': Systems,
+  '/hosting': Hosting,
+  '/portfolio': Portfolio,
+  '/about': About,
+  '/contact': Contact,
+  '/privacy': Privacy,
+  '/restaurant-direct': RestaurantDirect,
+  '/restaurant-direct/watch': RestaurantDirectWatch,
+  '/work/blom': Blom,
+  '/work/recklessbear': RecklessBear,
+  '/work/cw-electronics': CWElectronics,
+  '/work/ameli': Ameli,
+  '/work/jj-glass': JJGlass,
+  '/lab': Lab,
+};
+
+/** Load the current page's code before the first render, so the prerendered HTML stays up until then. */
+// eslint-disable-next-line react-refresh/only-export-components
+export const preloadPage = (pathname: string) =>
+  (FIRST_LOAD[pathname.replace(/(.)\/$/, '$1')] ?? NotFound).preload();
 
 /** Animated route swap — ink wipe between pages, keyed by pathname. */
 function AnimatedRoutes() {

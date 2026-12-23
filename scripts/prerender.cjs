@@ -84,8 +84,8 @@ function startServer() {
 // taken with prefers-reduced-motion: reduce, so every component renders its
 // finished state (CountUp shows the real number, SplitReveal renders plain
 // text, pins/scrubs render their end state) instead of frame 0 of an animation.
-// The live app re-renders from scratch on load (createRoot), so visitors still
-// get the full motion — this only changes the static HTML.
+// The live app replaces it on load (createRoot, src/main.tsx) without replaying the
+// entrance motion of what is already on screen; everything below still animates.
 async function cleanSnapshot(page, templateScripts) {
   await page.evaluate((keep) => {
     // Framer Motion parks not-yet-revealed elements at opacity:0 + a transform.
@@ -191,13 +191,14 @@ function outPath(route) {
     return r.continue();
   });
 
+  // Written at the end: until then every route must be served the empty template, not the homepage.
+  const pages = [];
   let ok = 0;
   for (const route of ROUTES) {
     try {
       const html = await snapshot(page, route, templateScripts);
       const file = outPath(route);
-      fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, html);
+      pages.push([file, html]);
       ok++;
       console.log(`[prerender] ${route} -> ${path.relative(DIST, file)} (${(html.length / 1024).toFixed(0)}kb)`);
     } catch (e) {
@@ -208,10 +209,15 @@ function outPath(route) {
   // Real 404 page from the catch-all route.
   try {
     const html = await snapshot(page, '/__not_found__', templateScripts);
-    fs.writeFileSync(path.join(DIST, '404.html'), html);
-    console.log('[prerender] 404.html written');
+    pages.push([path.join(DIST, '404.html'), html]);
+    console.log('[prerender] 404.html ready');
   } catch (e) {
     console.error('[prerender] 404 snapshot failed:', e.message);
+  }
+
+  for (const [file, html] of pages) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, html);
   }
 
   await browser.close();
