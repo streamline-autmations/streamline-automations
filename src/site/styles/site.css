@@ -6,12 +6,12 @@
  * outside it (e.g. CookieConsent) sets its own font-sans.
  */
 /* The font a visitor sees until Inter Tight arrives, stretched to the same width and line height
-   so nothing moves at the swap. Measured from the font files: Arial for Windows, Mac and iPhone,
+   so nothing moves at the swap. Measured on this site's own text: Arial for Windows, Mac and iPhone,
    Roboto for Android. */
-@font-face { font-family: 'Inter Tight Arial'; font-weight: 400 500; src: local('Arial'); size-adjust: 95.87%; ascent-override: 101.05%; descent-override: 25.16%; line-gap-override: 0%; }
-@font-face { font-family: 'Inter Tight Arial'; font-weight: 600 700; src: local('Arial Bold'); size-adjust: 93.42%; ascent-override: 103.7%; descent-override: 25.82%; line-gap-override: 0%; }
-@font-face { font-family: 'Inter Tight Roboto'; font-weight: 400 500; src: local('Roboto'), local('Roboto Regular'); size-adjust: 96.01%; ascent-override: 100.9%; descent-override: 25.12%; line-gap-override: 0%; }
-@font-face { font-family: 'Inter Tight Roboto'; font-weight: 600 700; src: local('Roboto Bold'), local('Roboto Medium'); size-adjust: 99.82%; ascent-override: 97.05%; descent-override: 24.16%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Arial'; font-weight: 400 500; src: local('Arial'); size-adjust: 96.85%; ascent-override: 100.03%; descent-override: 24.90%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Arial'; font-weight: 600 700; src: local('Arial Bold'); size-adjust: 94.15%; ascent-override: 102.89%; descent-override: 25.62%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Roboto'; font-weight: 400 500; src: local('Roboto'), local('Roboto Regular'); size-adjust: 96.08%; ascent-override: 100.83%; descent-override: 25.10%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Roboto'; font-weight: 600 700; src: local('Roboto Bold'), local('Roboto Medium'); size-adjust: 98.44%; ascent-override: 98.41%; descent-override: 24.50%; line-gap-override: 0%; }
 
 .site-root {
   -webkit-font-smoothing: antialiased;
