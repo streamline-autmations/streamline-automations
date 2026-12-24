@@ -18,6 +18,9 @@
     { "source": "/portfolio/cw-electronics", "destination": "/work/cw-electronics", "permanent": true },
     { "source": "/portfolio/ameli", "destination": "/work/ameli", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/api/enquiry", "destination": "https://dockerfile-1n82.onrender.com/webhook/streamline-contact-form" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

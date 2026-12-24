@@ -158,6 +158,7 @@ export default function RestaurantLiveDemo() {
                 type="button"
                 ref={doneRef}
                 onClick={finish}
+                aria-describedby="rd-demo-exit"
                 data-cursor="link"
                 className="min-h-[44px] shrink-0 rounded-full border border-site-line-mid px-4 py-1.5 text-[13px] font-semibold text-site-ink outline-none transition-colors duration-200 hover:border-site-ink focus-visible:ring-2 focus-visible:ring-site-accent"
               >
@@ -204,7 +205,10 @@ export default function RestaurantLiveDemo() {
         </div>
 
         <p className="mt-5 text-[14px] leading-[1.6] text-site-text-secondary">
-          Demo orders stay in this browser. The standard setup is pay on collection. I quote online payments separately.
+          Demo orders stay in this browser. The standard setup is pay on collection. I quote online payments separately.{' '}
+          <span id="rd-demo-exit">
+            To leave the demo, choose Done. On a keyboard, press Shift+Tab until you’re back at that button.
+          </span>
         </p>
       </div>
     </Panel>

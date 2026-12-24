@@ -6,7 +6,8 @@ import SplitReveal from '../components/craft/SplitReveal';
 import FillButton from '../components/craft/FillButton';
 import { EASE_ARR, fadeUp } from '../lib/motion';
 import Field from '../components/craft/Field';
-import { CONTACT, CONTACT_WEBHOOK_URL } from '../data/site';
+import { CONTACT } from '../data/site';
+import { sendEnquiry } from '../lib/enquiry';
 import { FAQ_ITEMS } from '../data/faq';
 import FAQSection from '../components/site/FAQSection';
 
@@ -46,8 +47,6 @@ function Pill({ label, active, onClick }: { label: string; active: boolean; onCl
     </button>
   );
 }
-
-const WEBHOOK_URL = CONTACT_WEBHOOK_URL;
 
 /**
  * Contact — one long, plain white form. No hero video, no dark panel — just
@@ -111,9 +110,7 @@ export default function Contact() {
       if (budget) data.append('budget', budget);
       data.append('source', 'streamline-automations.co.za/contact');
       data.append('submittedAt', new Date().toISOString());
-      // no-cors: the webhook doesn't send CORS headers; the request still
-      // lands, we just can't read the response (same as the legacy form).
-      await fetch(WEBHOOK_URL, { method: 'POST', body: data, mode: 'no-cors' });
+      await sendEnquiry(data);
       setSent(true);
     } catch {
       setStatus(

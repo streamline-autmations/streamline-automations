@@ -274,8 +274,8 @@ export default function RecklessBear() {
               className="mt-10 overflow-hidden rounded-2xl border border-site-line bg-site-surface md:rounded-3xl"
             >
               <img
-                src={`${C}/admin.webp`}
-                alt="RecklessBear custom admin showing the 12-stage production tracking board"
+                src={`${C}/admin-redacted.webp`}
+                alt="RecklessBear custom admin with the leads list, a lead’s details and the WhatsApp alert, with customer details covered"
                 loading="lazy"
                 draggable={false}
                 className="aspect-[21/9] w-full object-cover"

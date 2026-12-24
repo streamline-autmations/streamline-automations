@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Tag from '../craft/Tag';
 import SplitReveal from '../craft/SplitReveal';
 import { ScrollTrigger, useGSAP } from '../../lib/gsap';
+import { useNoWebGL } from '../../hooks/useNoWebGL';
 
 const JourneyScene = lazy(() => import('../three/JourneyScene'));
 
@@ -20,14 +21,15 @@ const STEPS = [
  * node→node through the pipeline as you scrub the 6 stages, packets flowing
  * along completed edges. The same ScrollTrigger drives BOTH the step state
  * (React) and the scene (progress ref read in useFrame — Lenis-safe, same
- * pattern as HeroVisual). On mobile / reduced-motion it renders as a clean
- * stacked timeline (no pin, no WebGL).
+ * pattern as HeroVisual). On mobile / reduced-motion / no WebGL it renders
+ * as a clean stacked timeline (no pin, no WebGL).
  * Pin uses GSAP's default (native position:fixed), same as CaseStudyCycler and
  * for the same reason: overflow-x:hidden sits on <body> (not an inner wrapper),
  * so fixed pins have a viewport containing block, and pinType:'transform'
  * would force per-tick JS pin repositioning for nothing.
  */
 export default function AutomationScrolly() {
+  const blocked = useNoWebGL();
   const [enhanced, setEnhanced] = useState(false);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
@@ -37,9 +39,8 @@ export default function AutomationScrolly() {
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 768px)').matches;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setEnhanced(desktop && !reduce);
-  }, []);
+    setEnhanced(desktop && !blocked);
+  }, [blocked]);
 
   useGSAP(
     () => {

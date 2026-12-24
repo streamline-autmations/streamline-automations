@@ -258,8 +258,8 @@ export default function Blom() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.7, ease: EASE_ARR }}
-              src={`${C}/admin-analytics.webp`}
-              alt="BLOM Cosmetics custom admin dashboard with sales analytics"
+              src={`${C}/admin-orders-redacted.webp`}
+              alt="BLOM Cosmetics order management in the custom admin, with customer details covered"
               loading="lazy"
               draggable={false}
               className="order-2 aspect-[16/10] w-full select-none rounded-2xl border border-site-line object-cover md:order-1 md:rounded-3xl"
@@ -414,8 +414,8 @@ export default function Blom() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.7, ease: EASE_ARR }}
-              src={`${C}/whatsapp.webp`}
-              alt="Automated WhatsApp order confirmation message sent to a BLOM customer"
+              src={`${C}/whatsapp-redacted.webp`}
+              alt="Automated WhatsApp order confirmation from BLOM Cosmetics, with the order details covered"
               loading="lazy"
               draggable={false}
               className="mx-auto aspect-[3/4] w-full max-w-sm select-none rounded-2xl border border-white/10 object-cover md:rounded-3xl"
@@ -460,11 +460,8 @@ export default function Blom() {
           <ScreenStrip
             items={[
               { src: `${C}/home-full.webp`, alt: 'Full BLOM Cosmetics homepage layout, top to bottom' },
-              { src: `${C}/admin-edit.webp`, alt: 'BLOM admin product editor with live pricing and image fields' },
-              { src: `${C}/admin-orders.webp`, alt: 'BLOM admin order management table' },
-              { src: `${C}/account.webp`, alt: 'BLOM customer account and order history page' },
               { src: `${C}/academy-login.webp`, alt: 'BLOM Academy student login screen' },
-              { src: `${C}/mockup-3phone.webp`, alt: 'BLOM Cosmetics shop, product page and checkout across three phones — built mobile-first', aspect: '3/2' },
+              { src: `${C}/mockup-3phone-redacted.webp`, alt: 'BLOM Cosmetics shop, product page and checkout across three phones — built mobile-first', aspect: '3/2' },
             ]}
           />
         </div>

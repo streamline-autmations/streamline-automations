@@ -11,6 +11,7 @@ import RestaurantJourney from '../components/site/RestaurantJourney';
 import RestaurantLiveDemo from '../components/site/RestaurantLiveDemo';
 import RestaurantReviewForm from '../components/site/RestaurantReviewForm';
 import { useLenis } from '../providers/LenisProvider';
+import { focusSection } from '../lib/focusSection';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { EASE_ARR, fadeUp, stagger, viewport } from '../lib/motion';
 import {
@@ -77,6 +78,7 @@ export default function RestaurantDirect() {
     event.preventDefault();
     if (lenis) lenis.scrollTo(el);
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    focusSection(el);
     window.history.replaceState(null, '', `#${id}`);
   };
 

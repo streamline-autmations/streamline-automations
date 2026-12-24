@@ -158,6 +158,9 @@ export default function JJGlass() {
             label="JJ Glassworks website walkthrough"
             className="mt-12"
           />
+          <p className="mt-4 text-[14px] leading-[1.5] text-site-text-secondary">
+            The walkthrough shows the site as I originally built it.
+          </p>
 
           {/* Screens — one composite + the real mobile build, side by side */}
           <div className="mt-16 grid items-start gap-6 md:grid-cols-[1.5fr_1fr] md:gap-8">

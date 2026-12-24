@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import Field from '../craft/Field';
 import FillButton from '../craft/FillButton';
 import { EASE_ARR } from '../../lib/motion';
-import { CONTACT, CONTACT_WEBHOOK_URL } from '../../data/site';
+import { CONTACT } from '../../data/site';
+import { sendEnquiry } from '../../lib/enquiry';
 
 /**
  * RestaurantReviewForm — the free restaurant review request. Posts to the same
@@ -77,7 +78,7 @@ export default function RestaurantReviewForm() {
       );
       data.append('source', 'streamline-automations.co.za/restaurant-direct');
       data.append('submittedAt', new Date().toISOString());
-      await fetch(CONTACT_WEBHOOK_URL, { method: 'POST', body: data, mode: 'no-cors' });
+      await sendEnquiry(data);
       setSent(true);
     } catch {
       setStatus('That didn’t send — try again in a minute, or WhatsApp me instead.');

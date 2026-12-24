@@ -22,6 +22,14 @@
   status = 301
   force = true
 
+# Enquiry forms post here. Proxying the n8n webhook keeps the reply same-origin, so
+# the forms can tell an accepted enquiry from a failed one.
+[[redirects]]
+  from = "/api/enquiry"
+  to = "https://dockerfile-1n82.onrender.com/webhook/streamline-contact-form"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

@@ -31,7 +31,7 @@ The site is the sales surface for that offer. It has to do three jobs:
 Everything below exists in this repository.
 
 - **15 routes:** home, three service pages, portfolio, five case studies, the Restaurant Direct product page, about, contact, privacy and an isolated 3D lab route.
-- **Lead capture into n8n.** The contact form validates on the client, then posts `FormData` to an n8n webhook. It has spam protection (a honeypot field plus a minimum fill time; bots get a fake success) and falls back to a pre-filled WhatsApp message.
+- **Lead capture into n8n.** The contact form validates on the client, then posts `FormData` to `/api/enquiry`, which the host rewrites to an n8n webhook. It only confirms once that returns a success status. It has spam protection (a honeypot field plus a minimum fill time; bots get a fake success) and falls back to a pre-filled WhatsApp message.
 - **A second lead flow.** The Restaurant Direct review-request form posts to the same pipeline, tagged by `source` and `interest` so n8n can route it.
 - **A live product demo.** The Restaurant Direct page embeds the real demo app in two iframes, customer view and staff console. They share an origin, so an order placed in one view appears in the other. The frames stay inert until the visitor opts in, so page scroll never gets trapped.
 - **A pinned 6-stage automation walkthrough on /systems.** The GSAP-scrubbed section drives a react-three-fiber node graph: the camera travels node to node as you scroll. On mobile and with reduced motion it becomes a static timeline with no WebGL.
@@ -50,7 +50,7 @@ Everything below exists in this repository.
      │
      ├── React SPA hydrates:  main.tsx → SiteApp (Router · Lenis · Cursor · SEO · Layout)
      │
-     ├── Contact / review forms ──POST FormData──▶ n8n webhook (self-hosted on Render)
+     ├── Contact / review forms ──POST /api/enquiry──▶ host rewrite ──▶ n8n webhook (Render)
      │                                               └─▶ notification + lead routing
      ├── Restaurant Direct ──iframe──▶ separately deployed demo app
      │
@@ -78,7 +78,7 @@ Scroll animation is the part of this codebase most likely to go wrong, so it has
 
 | Integration | Where | What it does |
 |---|---|---|
-| **n8n** (self-hosted on Render) | `src/site/data/site.ts`, `Contact.tsx`, `RestaurantReviewForm.tsx` | Receives every enquiry from both forms, tagged with `source` and `interest` for routing |
+| **n8n** (self-hosted on Render) | `netlify.toml` (`/api/enquiry` rewrite), `src/site/lib/enquiry.ts` | Receives every enquiry from both forms, tagged with `source` and `interest` for routing |
 | **WhatsApp** (`wa.me` deep links) | Contact page and footer | Secondary contact path, pre-filled with what the visitor already typed |
 | **Restaurant Direct demo** | `RestaurantLiveDemo.tsx` | Embeds the separately deployed product demo |
 | **Google Tag Manager / GA4** | `index.html` | Consent Mode v2, denied by default |

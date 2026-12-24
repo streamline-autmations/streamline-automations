@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { useLenis } from '../../providers/LenisProvider';
 import { PAGE_EXIT_EVENT } from '../craft/PageTransition';
+import { focusSection } from '../../lib/focusSection';
 
 /**
  * Resets scroll to the top on every route change. Drives Lenis directly when
@@ -15,8 +16,9 @@ import { PAGE_EXIT_EVENT } from '../craft/PageTransition';
  * fallback. The first page load and reduced-motion (no curtain) reset at once.
  *
  * Hash-aware: a deep link like /restaurant-direct#review lands on that section
- * instead of the top. The target may not exist on the first pass (routes are
- * lazy), so an unresolved hash gets one retry.
+ * instead of the top, and moves keyboard focus to its heading. The target may
+ * not exist yet (routes are lazy) and pinned sections above it keep growing the
+ * page, so the hold keeps re-landing until its position stops changing.
  *
  * A single scrollTo(0,0) isn't enough on its own: the incoming route is
  * lazy-loaded and often still growing (images decoding, web fonts swapping,
@@ -28,8 +30,11 @@ import { PAGE_EXIT_EVENT } from '../craft/PageTransition';
  * actually scrolls or touches the screen themselves.
  */
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const lenis = useLenis();
+  // Lenis starts after the first render, so a running hold must read it live.
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
   const reduced = useReducedMotion();
   const firstRun = useRef(true);
   const lastPath = useRef(pathname);
@@ -52,59 +57,72 @@ export default function ScrollToTop() {
     const targetId = hash ? hash.slice(1) : '';
     const routeChanged = lastPath.current !== pathname;
     lastPath.current = pathname;
-    let retry: ReturnType<typeof setTimeout> | undefined;
     let stopHold: (() => void) | undefined;
 
-    const go = () => {
-      const el = targetId ? document.getElementById(targetId) : null;
-      if (el) {
-        if (lenis) {
-          // Lenis already includes the target’s CSS scroll margin in its destination.
-          const margin = parseFloat(getComputedStyle(el).scrollMarginTop);
-          lenis.scrollTo(el, { offset: margin ? 0 : -80, immediate: true });
-        } else {
-          // Lenis can initialise during the first render and stop a native smooth scroll.
-          el.scrollIntoView({ behavior: 'instant' });
-        }
-        return true;
+    const go = (el: HTMLElement) => {
+      if (lenisRef.current) {
+        // Lenis already includes the target’s CSS scroll margin in its destination.
+        const margin = parseFloat(getComputedStyle(el).scrollMarginTop);
+        lenisRef.current.scrollTo(el, { offset: margin ? 0 : -80, immediate: true, force: true });
+      } else {
+        // Lenis can initialise during the first render and stop a native smooth scroll.
+        el.scrollIntoView({ behavior: 'instant' });
       }
-      return false;
     };
 
-    // Re-asserts scrollY 0 every frame for HOLD_MS, so a late-arriving image,
+    // Runs `step` every frame until it returns false, so a late-arriving image,
     // font swap or GSAP measurement that grows the page can't leave it sitting
     // mid-scroll. Stops the instant the visitor scrolls/touches/uses a key.
-    const HOLD_MS = 700;
-    const holdAtTop = () => {
+    const hold = (step: (elapsed: number) => boolean) => {
       let cancelled = false;
       const release = () => {
         cancelled = true;
         window.removeEventListener('wheel', release);
         window.removeEventListener('touchstart', release);
+        window.removeEventListener('pointerdown', release);
         window.removeEventListener('keydown', release);
       };
       window.addEventListener('wheel', release, { passive: true, once: true });
       window.addEventListener('touchstart', release, { passive: true, once: true });
+      window.addEventListener('pointerdown', release, { once: true });
       window.addEventListener('keydown', release, { once: true });
 
       const start = performance.now();
       const tick = () => {
         if (cancelled) return;
-        if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-        else window.scrollTo(0, 0);
-        if (performance.now() - start < HOLD_MS) requestAnimationFrame(tick);
+        if (step(performance.now() - start)) requestAnimationFrame(tick);
+        else release();
       };
       tick();
 
       return release;
     };
 
+    const HOLD_MS = 700;
+    const holdAtTop = (elapsed: number) => {
+      if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      else window.scrollTo(0, 0);
+      return elapsed < HOLD_MS;
+    };
+
+    const SETTLED_MS = 1500;
+    const GIVE_UP_MS = 10000;
+    let target: HTMLElement | null = null;
+    let targetTop = 0;
+    let movedAt = 0;
+    const holdAtTarget = (elapsed: number) => {
+      const el = document.getElementById(targetId);
+      const top = el ? el.getBoundingClientRect().top + window.scrollY : 0;
+      if (!el || el !== target || Math.abs(top - targetTop) > 1) movedAt = elapsed;
+      if (el && el !== target) focusSection(el);
+      target = el;
+      targetTop = top;
+      if (el) go(el);
+      return elapsed - movedAt < SETTLED_MS && elapsed < GIVE_UP_MS;
+    };
+
     const run = () => {
-      if (targetId) {
-        if (!go()) retry = setTimeout(go, 300);
-        return;
-      }
-      stopHold = holdAtTop();
+      stopHold = hold(targetId ? holdAtTarget : holdAtTop);
     };
 
     // Same-page hash change, first load, or no curtain: act immediately.
@@ -112,10 +130,7 @@ export default function ScrollToTop() {
     firstRun.current = false;
     if (!waitForCurtain) {
       run();
-      return () => {
-        clearTimeout(retry);
-        stopHold?.();
-      };
+      return () => stopHold?.();
     }
 
     let done = false;
@@ -129,13 +144,12 @@ export default function ScrollToTop() {
     return () => {
       window.removeEventListener(PAGE_EXIT_EVENT, onExit);
       clearTimeout(fallback);
-      clearTimeout(retry);
       stopHold?.();
     };
-    // lenis is deliberately not a dep: it mounts after first render, and a
-    // re-run then would scroll a deep-linked page back to the top.
+    // `key` re-runs this when the same hash link is used twice. `reduced` is left
+    // out: changing the motion setting must not move the page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }

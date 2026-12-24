@@ -28,7 +28,7 @@ export default function AfricanNomad() {
             />
             <div className="max-w-md">
               <p className="text-[17px] leading-[1.65] text-site-text-body">
-                I built African Nomad’s catalogue and Branding Studio so a buyer can show exactly what they want quoted, down to the logo on the front of a bag.
+                I built African Nomad’s catalogue and Branding Studio so a buyer can show exactly what they want quoted, down to the logo on the front of a bag. I’m also involved in the African Nomad business.
               </p>
               <a href={CLIENT_SITE} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-site-ink underline underline-offset-4 hover:text-site-accent focus-visible:outline-site-accent">
                 Visit African Nomad <span aria-hidden="true">↗</span>

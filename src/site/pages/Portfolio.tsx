@@ -29,15 +29,15 @@ const MORE: MoreItem[] = [
   {
     type: 'Service site + Automation',
     name: 'JJ Glassworks',
-    blurb: 'Service site, quote requests, automated email lead notifications.',
+    blurb: 'Service site, quote requests, automated email lead notifications. The walkthrough shows the site as I originally built it.',
     image: '/assets/videos/work/jj-glass-walkthrough-poster.webp',
     video: '/assets/videos/work/jj-glass-walkthrough.mp4',
     href: '/work/jj-glass',
   },
   {
-    type: 'Internal tool',
-    name: 'NSA Mining',
-    blurb: 'Internal employee gift system: eligibility lookup, slip printing, reporting.',
+    type: 'Internal tool · In development',
+    name: 'Gift issuing system',
+    blurb: 'Built for NSA Mining through African Nomad: eligibility lookup, slip printing, reporting.',
   },
   {
     type: 'Hosting + Brand',
@@ -74,7 +74,7 @@ export default function Portfolio() {
               to="/work/african-nomad-catalogue"
               label="Catalogue + Branding Studio"
               title="African Nomad"
-              blurb="A buyer can choose a product, place their logo and carry the artwork into a bulk quote."
+              blurb="A buyer can choose a product, place their logo and carry the artwork into a bulk quote. I’m also involved in this business."
               media={{
                 type: 'image',
                 src: '/assets/clients/african-nomad/branding-studio.webp',
@@ -159,7 +159,7 @@ export default function Portfolio() {
               transition={{ duration: 0.6, ease: EASE_ARR, delay: 0.1 }}
               className="mt-5 max-w-md text-[16px] leading-[1.65] text-site-text-body"
             >
-              Service sites, internal tools, hosting and brand work I've shipped along the way.
+              Service sites, internal tools, hosting and brand work I've taken on along the way.
             </motion.p>
           </div>
 

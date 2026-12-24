@@ -69,7 +69,7 @@ export default function FillButton({
   // it can't be inferred from computed background-color since the fill is a
   // translated sibling <span>, not the anchor's own background.
   const cursorBg = solid || variant !== 'on-dark' ? 'dark' : 'light';
-  const cls = `group relative inline-flex min-h-[60px] items-center justify-center whitespace-nowrap overflow-hidden rounded-full border px-11 py-5 text-[16px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 md:min-h-[64px] md:px-12 md:text-[17px] ${
+  const cls = `group relative inline-flex shrink-0 min-h-[60px] items-center justify-center whitespace-nowrap overflow-hidden rounded-full border px-11 py-5 text-[16px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 md:min-h-[64px] md:px-12 md:text-[17px] ${
     variant === 'on-dark' ? 'focus-visible:ring-white' : 'focus-visible:ring-site-accent'
   } ${v.ring} ${className}`;
 
