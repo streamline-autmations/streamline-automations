@@ -274,7 +274,7 @@ export default function RecklessBear() {
               className="mt-10 overflow-hidden rounded-2xl border border-site-line bg-site-surface md:rounded-3xl"
             >
               <img
-                src={`${C}/admin.webp`}
+                src={`${C}/admin-redacted.webp`}
                 alt="RecklessBear custom admin showing the 12-stage production tracking board"
                 loading="lazy"
                 draggable={false}
