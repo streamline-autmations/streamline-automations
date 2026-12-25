@@ -121,7 +121,11 @@ export default function ScrollToTop() {
       return elapsed - movedAt < SETTLED_MS && elapsed < GIVE_UP_MS;
     };
 
+    // The prerendered page is readable before this runs, so a visitor may have scrolled already.
+    const alreadyReading = firstRun.current && window.scrollY > 0;
+
     const run = () => {
+      if (!targetId && alreadyReading) return;
       stopHold = hold(targetId ? holdAtTarget : holdAtTop);
     };
 

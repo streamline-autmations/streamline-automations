@@ -21,8 +21,8 @@ const STEPS = [
  * node→node through the pipeline as you scrub the 6 stages, packets flowing
  * along completed edges. The same ScrollTrigger drives BOTH the step state
  * (React) and the scene (progress ref read in useFrame — Lenis-safe, same
- * pattern as HeroVisual). On mobile / reduced-motion / no WebGL it renders
- * as a clean stacked timeline (no pin, no WebGL).
+ * pattern as HeroVisual). On mobile, reduced-motion or without WebGL it renders as a clean
+ * stacked timeline (no pin, no WebGL).
  * Pin uses GSAP's default (native position:fixed), same as CaseStudyCycler and
  * for the same reason: overflow-x:hidden sits on <body> (not an inner wrapper),
  * so fixed pins have a viewport containing block, and pinType:'transform'

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
+// Old drivers, remote desktops and switched-off acceleration have no WebGL. Without this check the
+// 3D scene throws there and the error page replaces the whole page. Asked once: contexts are scarce.
 let supported: boolean | undefined;
-
-/** three.js throws without WebGL2, which would take the whole page down. Probed once. */
 function hasWebGL() {
   if (supported === undefined) {
     const gl = document.createElement('canvas').getContext('webgl2');
@@ -12,7 +12,7 @@ function hasWebGL() {
   return supported;
 }
 
-/** True when WebGL should NOT load: reduced motion, or a browser without WebGL2. */
+/** True when WebGL should NOT load: reduced-motion users, and browsers that cannot run it. */
 export function useNoWebGL() {
   const [blocked, setBlocked] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasWebGL()
