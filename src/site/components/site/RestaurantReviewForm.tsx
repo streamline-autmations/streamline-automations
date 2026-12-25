@@ -57,6 +57,7 @@ export default function RestaurantReviewForm() {
     }
     // Too fast is usually a bot, but autofill can be this quick: ask again, never fake a success.
     if (Date.now() - mountedAt.current < 2500) {
+      mountedAt.current = 0; // the second press always goes through
       setStatus('That was quick. Please press send once more.');
       return;
     }
@@ -135,10 +136,10 @@ export default function RestaurantReviewForm() {
       className="flex flex-col gap-10 rounded-[2rem] bg-white px-7 py-10 md:gap-12 md:px-11 md:py-12"
     >
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="review-company">Company (leave blank)</label>
+        <label htmlFor="review-leave-blank">Do not fill this field in</label>
         <input
-          id="review-company"
-          name="company"
+          id="review-leave-blank"
+          name="leave-blank"
           type="text"
           tabIndex={-1}
           autoComplete="off"

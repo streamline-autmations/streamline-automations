@@ -155,7 +155,6 @@ for (const [route, required] of [['/contact', ['name', 'email', 'project']], ['/
     await wait(300);
     assert.deepStrictEqual(page.sent, []);
     assert.match(await page.$eval('main', (m) => m.innerText), /press send once more/);
-    await wait(2500);
     await send();
     await page.waitForFunction(() => /Got it/.test(document.querySelector('main').innerText), { timeout: 5000 });
     assert.strictEqual(page.sent.length, 1);

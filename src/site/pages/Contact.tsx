@@ -99,6 +99,7 @@ export default function Contact() {
     }
     // Too fast is usually a bot, but autofill can be this quick: ask again, never fake a success.
     if (Date.now() - mountedAt.current < 2500) {
+      mountedAt.current = 0; // the second press always goes through
       setStatus('That was quick. Please press send once more.');
       return;
     }
@@ -201,10 +202,10 @@ export default function Contact() {
           >
             {/* Honeypot — hidden from people, irresistible to bots */}
             <div className="sr-only" aria-hidden="true">
-              <label htmlFor="contact-company">Do not fill this field in</label>
+              <label htmlFor="contact-leave-blank">Do not fill this field in</label>
               <input
-                id="contact-company"
-                name="company"
+                id="contact-leave-blank"
+                name="leave-blank"
                 type="text"
                 tabIndex={-1}
                 autoComplete="off"
