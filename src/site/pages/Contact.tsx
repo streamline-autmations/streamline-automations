@@ -67,8 +67,8 @@ export default function Contact() {
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  // Spam defence (same as the legacy form): bots fill hidden fields and
-  // submit instantly — trip either and we pretend success without sending.
+  // Spam defence (same as the legacy form): bots fill hidden fields (we
+  // pretend success without sending) and submit instantly (we ask for a second press).
   const [botField, setBotField] = useState('');
   const mountedAt = useRef(Date.now());
 
@@ -92,9 +92,14 @@ export default function Contact() {
       setStatus('Please complete the required details first.');
       return;
     }
-    // Honeypot tripped or submitted suspiciously fast → silently "succeed".
-    if (botField || Date.now() - mountedAt.current < 2500) {
+    // Honeypot tripped → silently "succeed".
+    if (botField) {
       setSent(true);
+      return;
+    }
+    // Too fast is usually a bot, but autofill can be this quick: ask again, never fake a success.
+    if (Date.now() - mountedAt.current < 2500) {
+      setStatus('That was quick. Please press send once more.');
       return;
     }
 

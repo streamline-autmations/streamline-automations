@@ -76,7 +76,7 @@ for (const [route, fields, button] of [
   for (const enquiryStatus of [200, 503]) {
     check(`${route} form, enquiry returns ${enquiryStatus}`, async () => {
       const page = await open(route, { reduced: true, enquiryStatus });
-      await page.waitForSelector('main form [name=email]');
+      await page.waitForSelector('main form [name=email]:enabled');
       await wait(2600); // the form treats anything faster as a bot
       for (const [name, value] of Object.entries(fields)) await page.type(`main form [name=${name}]`, value);
       await page.evaluate((label) => {
@@ -138,11 +138,34 @@ for (const route of ['/', '/systems', '/hosting']) {
   });
 }
 
+for (const [route, required] of [['/contact', ['name', 'email', 'project']], ['/restaurant-direct', ['restaurant', 'name', 'phone', 'email']]]) {
+  check(`${route} form filled instantly never claims a send that did not happen`, async () => {
+    const page = await open(route, { reduced: true, enquiryStatus: 200 });
+    await page.waitForSelector('main form [name=email]:enabled');
+    await page.evaluate((names) => {
+      for (const n of names) {
+        const el = document.querySelector(`main form [name=${n}]`);
+        const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement;
+        Object.getOwnPropertyDescriptor(proto.prototype, 'value').set.call(el, 'test@example.com');
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }, required);
+    const send = () => page.evaluate(() => document.querySelector('main form button[type=submit]').click());
+    await send();
+    await wait(300);
+    assert.deepStrictEqual(page.sent, []);
+    assert.match(await page.$eval('main', (m) => m.innerText), /press send once more/);
+    await wait(2500);
+    await send();
+    await page.waitForFunction(() => /Got it/.test(document.querySelector('main').innerText), { timeout: 5000 });
+    assert.strictEqual(page.sent.length, 1);
+  });
+}
+
 for (const route of ['/contact', '/restaurant-direct']) {
   check(`${route} form cannot be sent before the page code loads`, async () => {
     const page = await open(route, { block: /\/assets\/.*\.js$/ });
-    await page.type('main form [name=email]', 'test@example.com');
-    await page.keyboard.press('Enter');
+    assert.strictEqual(await page.$('main form :is(input, textarea, select, button):enabled'), null);
     await page.$$eval('main form button[type=submit]', (all) => all.forEach((b) => b.click()));
     await wait(500);
     assert.strictEqual(page.url(), base + route, 'details must not reach the URL');

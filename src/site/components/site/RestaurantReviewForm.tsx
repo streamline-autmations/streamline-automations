@@ -51,8 +51,13 @@ export default function RestaurantReviewForm() {
       document.getElementById(`review-${firstInvalid}`)?.focus();
       return;
     }
-    if (botField || Date.now() - mountedAt.current < 2500) {
+    if (botField) {
       setSent(true);
+      return;
+    }
+    // Too fast is usually a bot, but autofill can be this quick: ask again, never fake a success.
+    if (Date.now() - mountedAt.current < 2500) {
+      setStatus('That was quick. Please press send once more.');
       return;
     }
 
