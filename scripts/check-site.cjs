@@ -28,7 +28,7 @@ const server = http.createServer((req, res) => {
 let browser;
 let base;
 
-async function open(url, { width = 1440, reduced = false, enquiryStatus, noWebGL = false } = {}) {
+async function open(url, { width = 1440, reduced = false, enquiryStatus, noWebGL = false, block } = {}) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   await page.setViewport({ width, height: width < 768 ? 812 : 900 });
@@ -44,6 +44,7 @@ async function open(url, { width = 1440, reduced = false, enquiryStatus, noWebGL
   await page.setRequestInterception(true);
   page.sent = [];
   page.on('request', (r) => {
+    if (block?.test(r.url())) return r.abort();
     if (r.method() === 'POST' && enquiryStatus && /\/api\/enquiry$|\/webhook\//.test(r.url())) {
       page.sent.push(r.url());
       return r.respond({ status: enquiryStatus, contentType: 'application/json', body: '{}' });
@@ -136,6 +137,28 @@ for (const route of ['/', '/systems', '/hosting']) {
     assert.ok(await page.$('main h1'), 'page was replaced by the error screen');
   });
 }
+
+for (const route of ['/contact', '/restaurant-direct']) {
+  check(`${route} form cannot be sent before the page code loads`, async () => {
+    const page = await open(route, { block: /\/assets\/.*\.js$/ });
+    await page.type('main form [name=email]', 'test@example.com');
+    await page.keyboard.press('Enter');
+    await page.$$eval('main form button[type=submit]', (all) => all.forEach((b) => b.click()));
+    await wait(500);
+    assert.strictEqual(page.url(), base + route, 'details must not reach the URL');
+  });
+}
+
+check('a failed page download shows the reload screen', async () => {
+  const page = await open('/contact', { block: /\/SiteApp[^/]*\.js$/ });
+  await page.waitForFunction(() => /Reload page/.test(document.body.innerText), { timeout: 5000 });
+});
+
+check('/lab shows its still version without WebGL', async () => {
+  const page = await open('/lab', { noWebGL: true });
+  await wait(1500);
+  assert.match(await page.evaluate(() => document.body.innerText), /engine/);
+});
 
 check('private captures and drafts stay out of dist', async () => {
   const files = fs.readdirSync(DIST, { recursive: true }).map(String);

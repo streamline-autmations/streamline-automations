@@ -8,29 +8,24 @@
  *   we render a clean static hero instead (same copy, stacked normally).
  */
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { useNoWebGL } from '../../site/hooks/useNoWebGL';
 
 // Lazy import = three.js + R3F only download when a capable desktop asks for it.
 const LabScene = lazy(() => import('./LabScene'));
 
-/** True when WebGL should NOT load: small screens or reduced-motion users. */
+/** True when WebGL should NOT load: small screens, reduced motion, or a browser without it. */
 function useBlockWebGL() {
-  const [blocked, setBlocked] = useState(
-    () =>
-      window.matchMedia('(max-width: 768px)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const noWebGL = useNoWebGL();
+  const [small, setSmall] = useState(() => window.matchMedia('(max-width: 768px)').matches);
 
   useEffect(() => {
-    const queries = [
-      window.matchMedia('(max-width: 768px)'),
-      window.matchMedia('(prefers-reduced-motion: reduce)'),
-    ];
-    const update = () => setBlocked(queries.some((q) => q.matches));
-    queries.forEach((q) => q.addEventListener('change', update));
-    return () => queries.forEach((q) => q.removeEventListener('change', update));
+    const query = window.matchMedia('(max-width: 768px)');
+    const update = () => setSmall(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
   }, []);
 
-  return blocked;
+  return noWebGL || small;
 }
 
 /** Static ink + purple-glow gradient — doubles as the loading placeholder. */

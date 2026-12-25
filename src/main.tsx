@@ -60,4 +60,8 @@ async function start() {
   );
 }
 
-start();
+// A failed download must not leave a page that looks ready but does nothing.
+start().catch((error) => {
+  const Fail = () => { throw error; };
+  createRoot(root).render(<ErrorBoundary><Fail /></ErrorBoundary>);
+});

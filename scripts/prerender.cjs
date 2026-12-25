@@ -108,6 +108,8 @@ async function cleanSnapshot(page, templateScripts) {
     document.querySelectorAll('link[rel="stylesheet"][onload*="this.media"]').forEach((l) => {
       l.setAttribute('media', 'print');
     });
+    // Until the app takes over, a native submit would put the visitor's details in the URL.
+    document.querySelectorAll('form button[type="submit"]').forEach((b) => b.setAttribute('disabled', ''));
     // Runtime-only state the live app adds itself.
     document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped');
     if (document.documentElement.getAttribute('class') === '') document.documentElement.removeAttribute('class');
